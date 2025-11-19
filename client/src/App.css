@@ -1,0 +1,183 @@
+nav {
+  display: flex;
+  background-color: rgb(233, 137, 137);
+  padding: 10px;
+  position: -webkit-sticky;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 10px;
+
+}
+
+nav ul li {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+nav ul li a {
+  color: darkmagenta;
+  text-decoration: none;
+  padding: 5px;
+}
+
+nav ul li a:hover {
+  background-color: darkmagenta;
+  color: #fff;
+}
+
+nav ul li a.active {
+  color: #333;
+  text-decoration: none;
+  padding: 5px;
+  background-color: coral;
+  color: #fff;
+}
+
+button {
+
+  display: inline-block;
+  padding: 15px 25px;
+  font-size: 20px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  outline: none;
+  color: #fff;
+  background-color: purple;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 9px lightcoral;
+}
+
+button:hover {
+  background-color: rgb(160, 160, 231)
+}
+
+button:active {
+  background-color: #febaad;
+  box-shadow: 0 5px lightcoral;
+  transform: translateY(4px);
+}
+
+body {
+  text-align: center;
+}
+
+.btn {
+  margin-left: 2%;
+}
+
+.red {
+  color: red;
+  text-decoration: line-through;
+}
+
+h1 {
+  text-align: center;
+  color: darkviolet;
+  text-shadow: 5px 5px 5px coral;
+
+}
+
+h3 {
+  text-align: center;
+  color: coral;
+  font-style: italic;
+  text-shadow: 2px 2px 2px darkviolet;
+  font-size: 35px;
+}
+
+h2 {
+  text-align: center;
+  color: coral;
+  font-style: italic;
+  text-shadow: 2px 2px 2px darkviolet;
+  font-size: 35px;
+
+}
+
+header {
+  color: darkviolet;
+  font-style: italic;
+  text-shadow: 5px 5px 5px coral;
+  text-align: center;
+  font-size: 65px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+li {
+  text-align: center;
+  color: coral
+}
+
+label {
+  color: darkviolet;
+  font-size: 30px;
+  /* text-align: center; */
+}
+
+#pic1 {
+  width: 300px;
+  height: 300px;
+}
+
+#pic2 {
+  width: 500px;
+  height: 300px;
+}
+
+#picture {
+  width: 500px;
+  height: 300px;
+}
+
+#pic4 {
+  width: 500px;
+  height: 300px;
+}
+
+#flex-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+
+
+}
+
+/* media query */
+@media screen and (max-width: 400px) {
+  .topnav a {
+    float: none;
+    width: 100%;
+  }
+}
+
+/* @media screen and (min-width: 480px) {
+  
+} */
+p {
+  color: coral;
+}
+
+h4 {
+  font-size: 35px;
+  color: darkmagenta;
+}
+
+#main-photo {
+  width: 40%;
+  height: 400px;
+}
+
+#photo {
+  width: 500px;
+  height: 300px;
+}
+
+body {
+  background-color: hsla(0, 100%, 90%, 0.3);
+  ;
+}
