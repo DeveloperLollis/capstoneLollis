@@ -23,14 +23,11 @@ export default function List() {
       });
   }, []);
   const handleDelete = (e) => {
-    console.log(e.target.value)
-    let deletedItem = e.target.value;
+    e.stopPropagation(); // Prevent triggering the li's onClick
+    const deletedItem = e.target.value;
 
-    console.log(e.target.value);
-    console.log(typeof e.target.value)
     axios.delete(`http://localhost:8080/list/${deletedItem}`)
       .then((res) => {
-        console.log(res)
         console.log("Dream deleted: " + res.data);
         setLists(lists.filter((list) => list._id !== deletedItem));
       })
@@ -40,25 +37,43 @@ export default function List() {
 
   };
   const handleActive = (id) => {
+    // Find and update the dream first
+    const updatedDream = lists.find((dream) => dream._id === id);
+    if (!updatedDream) return;
+
+    const newActiveState = !updatedDream.isActive;
+    const dreamToUpdate = { ...updatedDream, isActive: newActiveState };
+
+    // Update the state
     setLists(
       lists.map((dream) => {
         if (dream._id === id) {
-          dream.isActive = !dream.isActive
+          return dreamToUpdate;
         }
         return dream;
       })
     );
-    // console.log(lists)
+
+    // Send the updated dream to the server
     axios
       .put(
         `http://localhost:8080/list/${id}`,
-        lists.find((dream) => dream._id === id)
+        dreamToUpdate
       )
       .then((res) => {
         console.log("Dream updated: " + res.data);
       })
       .catch((err) => {
         console.log(err);
+        // Revert state on error
+        setLists(
+          lists.map((dream) => {
+            if (dream._id === id) {
+              return updatedDream;
+            }
+            return dream;
+          })
+        );
       });
   }
 
@@ -74,7 +89,6 @@ export default function List() {
             onClick={() => handleActive(list._id)} className={list.isActive ? "" : "red"}>
             {`${list.dream} `}
             <button value={list._id} onClick={handleDelete}>Delete</button>
-
           </li>
         )
       })}

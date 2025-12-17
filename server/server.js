@@ -53,7 +53,7 @@ app.get("/list", (req, res) => {
         })
         .catch((err) => {
             console.log("Got error getting dream " + err)
-            res.stauts(500).send("Error getting dream")
+            res.status(500).send("Error getting dream")
         });
 });
 
@@ -85,27 +85,16 @@ app.delete("/list/:id", (req, res) => {
         })
         .catch((err) => {
             console.log("Error deleting dream " + err)
-            res.stauts(500).send("Error deleting dream")
+            res.status(500).send("Error deleting dream")
         });
 });
 
-app.get('/login', async (req, res) => {
-    try {
-        const people = await Users.find({})
-        req.json(people)
-    } catch (err) {
-        console.error(err)
-        res.status(500).send(`Error app listening on port ${port}`)
-    }
-})
 app.post('/login', (req, res) => {
     const { username, password } = req.body
     console.log(req.body)
     const newLogin = new Login({
         username: username,
         password: password
-
-
     })
     newLogin.save()
         .then(savedUser => {
@@ -117,13 +106,14 @@ app.post('/login', (req, res) => {
             res.status(500).json({ error: 'an error occured while saving user' })
         })
 })
+
 app.get('/login', async (req, res) => {
     try {
         const logger = await Login.find({})
-        req.json(logger)
+        res.json(logger)
     } catch (err) {
         console.error(err)
-        res.status(500).send(`Error app listening on port ${port}`)
+        res.status(500).send(`Error getting login data`)
     }
 })
 
